@@ -2,11 +2,11 @@
 
 # Termdock
 
-**為 Claude Code、Codex、Antigravity CLI（agy） 等 AI 程式工具打造的終端機。**
+**多台電腦，一個 AI 團隊。**
 
-在桌面工作區並排執行 AI，連接多台電腦、檢查 Git 修改，也能用手機操作終端機。Termdock 支援 macOS 與 Windows。
+把 Claude Code、Codex 和你常用的 AI 工具連起來。讓 AI 互相派工，多台電腦各自執行，離開桌機也能用手機接著操作。
 
-[![Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1033858&theme=light)](https://www.producthunt.com/products/termdock)
+免費使用 · 支援 macOS、Windows · 沿用自己的 AI 帳號
 
 **語言**: [English](README.md) | 繁體中文 | [日本語](README.ja.md)
 
@@ -18,9 +18,22 @@
 
 > **這個儲存庫的用途**：下載發行版本、回報問題及參與討論。Termdock 應用程式的主要開發在私有儲存庫進行。
 
+## 下一站：Termdock 2.0
+
+**2.0 正在開發。** 桌面 App 會從 Electron 換成用 Rust 寫、直接用 GPU 繪製的原生程式，目標是更輕、開得更快。
+
+- **終端照跑。** 終端現在就跑在 Rust 寫的背景服務裡。照目前的規劃，2.0 會跟平常更新一樣，直接蓋過去裝就好。
+- **編輯器會變簡單。** 定位是看檔案和小改幾行。
+- **2.0 會拿掉 Browser Panel。** 用手機和瀏覽器操作終端的功能會留著。
+- **1.30 是最後一個有新功能的 1.x。** 2.0 推出之前，1.x 只做修正。
+
+還沒有發佈日期。進度請看[路線圖](https://github.com/termdock/termdock-issues/issues/66)和 [Rust 遷移](https://github.com/termdock/termdock-issues/issues/67)。
+
+---
+
 ## 展示
 
-[查看動態展示（92 MB）](demo.gif) · [在 YouTube 觀看影片](https://www.youtube.com/watch?v=rjkPY-c4eMM)
+[**直接在瀏覽器試玩**](https://termdock.com/zh#product-demo)，不用安裝。
 
 ---
 
@@ -30,12 +43,12 @@ Termdock 把終端機、AI 工作階段、遠端工作區和 Git 審查放進同
 
 ### 為什麼選擇 Termdock？
 
-- **同時使用 AI 程式工具**：在終端工作階段執行 Claude Code、Codex、Antigravity CLI（agy）、OpenCode 與 GitLab Duo。
-- **連接多台電腦**：配對 Termdock 裝置，使用對方分享的工作區；也能透過 Beta 版 SSH 整合連線到伺服器。
-- **讓工作繼續執行**：本機與 peer 終端機可在 App 重啟時繼續運作，但主機須保持開機與登入。SSH 終端會隨 App 結束。
-- **檢查 AI 的修改**：查看 Git 差異，並用程式碼圖探索受影響的呼叫端。
-- **用手機瀏覽器操作**：在可信任網路配對後查看終端輸出並送出輸入。桌面 Workstream 面板不在瀏覽器中提供。
-- **自訂終端畫面**：選擇主題、字型與背景圖片。
+- **讓 AI 接手，不用你一直傳話**：Claude Code 寫完，交給 Codex 檢查。AI 能開終端、派工、讀取回覆，再把結果交回來。
+- **電腦連起來，各自出力**：把筆電和其他電腦連上，讓 AI 在專案所在的機器執行。從同一個工作區安排任務、跟進結果。
+- **出門後，手機接著做**：切換終端、輸入指令、回覆 AI。直接用手機瀏覽器操作，不用另外安裝 App。
+- **工作不中斷**：本機和配對電腦的終端由背景服務持有，關掉或更新 Termdock 都會繼續跑，主機保持開機與登入就好。SSH 終端會隨 App 結束。
+- **提交前先檢查**：查看 Git 差異，再用程式碼圖看 AI 改到的程式有誰在呼叫。
+- **畫面由你決定**：主題、字型和背景圖片都能換。
 - **資料留在你自己的電腦**：沒有遙測，也沒有 Termdock 的伺服器。程式碼、終端輸出和設定都只存在你自己的電腦上。
 
 ---
@@ -58,44 +71,49 @@ Termdock 把終端機、AI 工作階段、遠端工作區和 Git 審查放進同
 
 ---
 
-## 1.28 搶先看
+## 1.30 更新重點
 
-1.28 正在測試中，這版的重點：
+**原本的 AST 程式碼索引，這版更強了。** agent 問一次，原始碼、誰在呼叫、相關測試就一起回來。
 
-- **背景終端服務更省記憶體。** 讓終端在關掉 app 後繼續跑的背景服務，整個用 Rust 重寫了。在 macOS 上開十個塞滿 agent 輸出的終端，背景服務本身（不含 Termdock 主程式）的記憶體從 140 MiB 降到 66 MiB；沒開終端時，背景服務大約只用 1.5 MiB，關掉終端也會把記憶體還給系統。macOS（Apple Silicon）安裝後的大小從 623 MiB 瘦到 487 MiB。
-- **預設用 GPU 畫終端，大量輸出也不再吃掉一堆記憶體。** 終端改用 WebGL 繪製，有背景圖也一樣。我們用錄下來的 agent 輸出重播測試：畫面這一層的記憶體峰值從 396 MB 降到 45 MB，輸出一直灌進來也不會再一階一階往上跳；回收之後只多留 7 MB，以前是 17 MB。想換回 DOM，到設定裡切回來就好。
-- **`termdock` 指令改成原生程式。** 第一次開 1.28 會自動把舊的指令換掉；你自己改過的 `termdock` 指令不會被動到。
-- **背景終端放進 pane 也正常。** 用 CLI 或 Terminal API 開的終端，拉進 pane 之後畫面會繼續更新，名字也會保留。
-- **安全修正。** 啟動語言伺服器時，不會再跑到 workspace 裡同名的檔案；主程式檔被改過的話，Termdock 不會啟動。
-- **終端輸出裡的圖片預覽先拿掉了。** 要看圖，直接點輸出裡的圖片路徑，就會在圖片檢視器打開。
+- **問一句，答案就齊了。** agent 用一句話問，原始碼、呼叫的地方和相關測試會一起回來。
+- **Code Graph 省下大把記憶體。** Code Graph MCP 伺服器改寫成輕巧的原生程式，在 Apple 晶片的 Mac 上從大約 500 MiB 降到 26.5 MiB。
+- **點錯連結，不會再整個卡住。** 在很大的資料夾裡點到不存在的路徑，打字最久要等的時間從 44.2 秒降到 0.1 秒。
+- **還沒存的修改更安全。** 打幾個字就馬上關檔案，現在一定會先問你要不要存。
 
-**更新前先看：** 如果還有終端跑在舊的背景服務上，第一次打開會問你要不要停掉它。停掉會把那些終端一起結束，請先存檔；選「稍後」就讓它們繼續跑。
+完整內容和更新前的注意事項，請看[發行說明](https://github.com/termdock/termdock-issues/releases/tag/v1.30.0)。
 
 ---
 
 ## 螢幕截圖
 
+*截自 [termdock.com](https://termdock.com) 的互動展示，專案內容是範例。*
+
 <div align="center">
 
-### 視覺化 Git Review
-*三欄式 diff 審查含 blame、跨檔跳轉與 Twin Focus token 對應反白*
+### 多個 agent 並行
+*Claude Code、Codex 和 Antigravity CLI 在同一個視窗裡同時開工*
 
-![Termdock 視覺化 Git review — 三欄式 diff 審查含 blame 與 Twin Focus 反白](termdock-git-review.png)
+![Termdock 的四個終端 pane，分別執行 Claude Code、Codex 與 Antigravity CLI](images/parallel-agents.jpg)
 
-### 工作區歡迎畫面
-*建立工作區或開啟終端機。*
+### Agent 交接
+*Claude Code 修完 bug 交給 Codex 審查，審查意見回到同一個工作區*
 
-![Termdock 歡迎畫面，提供建立工作區與開啟終端機的選項](termdock-code-analysis.png)
+![Claude Code 把審查工作交給另一個 Termdock pane 裡的 Codex](images/agent-handoff.jpg)
 
-### 多終端工作區
-*終端機、檔案預覽、repository 與 AI agent 在同一個 grid*
+### 遠端電腦
+*同一個工作區，終端跑在 Windows 電腦和另一台 Mac 上*
 
-![Termdock 多終端工作區 — 分割視窗與分頁](termdock-multi-terminal.png)
+![Termdock 同時顯示兩台遠端電腦與本機的終端](images/remote-machines.jpg)
 
-### 主題自訂
-*深色、淺色、自訂背景與字型 — 你的終端機、你的畫面*
+### Git 審查
+*左右對照的 diff，旁邊就是 Git 線圖和改動的檔案*
 
-![Termdock 終端機主題自訂 — 自訂背景圖與半透明外框](termdock-theme.png)
+![Termdock 的 Git 審查畫面，含左右對照 diff、Git 線圖與檔案清單](images/git-review.jpg)
+
+### 外觀
+*背景、模糊、遮罩和終端字型都能換*
+
+![終端背後放了自訂背景圖的 Termdock](images/appearance.jpg)
 
 </div>
 
@@ -109,7 +127,7 @@ Termdock 把終端機、AI 工作階段、遠端工作區和 Git 審查放進同
 
 - **Agent Workstream**：設定支援的 AI 工具 hooks 後，可在桌面面板處理權限請求、問題與計畫。設定方式見 [CLI 指南](https://termdock.com/docs/cli/zh)。
 - **Terminal API** — 給 agent 與腳本的本地 HTTP API：建立、操控、讀取終端 session（含 headless）、SSE 即時串流輸出、service token 認證與速率限制。[API 文件](https://termdock.com/docs/terminal-api)
-- **`termdock` CLI**：macOS 可安裝命令列工具，從 shell 腳本建立、接上及追蹤工作階段。Windows 可使用桌面 App 與本地 HTTP Terminal API；CLI 一鍵安裝目前限 macOS。
+- **`termdock` CLI**：macOS 和 Windows 都能從設定安裝命令列工具，用 shell 腳本建立、接上及追蹤工作階段。
 - **語音輸入**（Whisper）、**AI 生成 commit 訊息**（BYOK）、可安裝的 **Claude Code Skills** 教 Claude Code 操作 Termdock 的 AST 與 Terminal API
 
 ### 畫面由你作主
@@ -123,7 +141,7 @@ Termdock 把終端機、AI 工作階段、遠端工作區和 Git 審查放進同
 
 ### 快到底、省到底的終端機
 
-Agent 的輸出像水庫洩洪。Termdock 用 **WebGL（GPU）** 畫終端，不用 DOM 一格一格排版。從 1.28 開始預設就是 WebGL，想換回 DOM 可以在設定裡切換。
+Agent 的輸出像水庫洩洪。Termdock 用 **WebGL（GPU）** 畫終端，不用 DOM 一格一格排版。預設就是 WebGL，想換回 DOM 可以在設定裡切換。
 
 - **工作階段持續執行**：主機保持開機與登入時，本機及 peer 終端可在 App 退出、當機或更新後繼續執行；SSH 終端會隨 App 結束。
 - **分割視窗與分頁** — 水平分割（Cmd+D）、垂直分割（Cmd+Shift+D）、拖放排序、快速切換（Cmd+1–9）、子母畫面模式
@@ -144,7 +162,7 @@ Agent 說「做完了！」— Termdock 幫你查證。**Rust 原生索引管線
 - **Diff 影響分析** — git diff 映射到 code graph 回推受影響的呼叫端，agent 的改動實際碰到什麼，收下之前就知道
 - **Framework 路由節點** — Express、Fastify、Koa、FastAPI、Flask 的路由成為 code graph 一等節點，route → handler → middleware 一路可追
 - **Tree-sitter + LSP** 支援 **13+ 種語言** — JavaScript、TypeScript、Python、Rust、Go、C、C++、Java、Ruby、PHP、Swift 等
-- **Code Graph MCP server** — 把程式碼結構開放給 Claude Code、Codex、Cursor 等任何相容 MCP 的工具
+- **Code Graph MCP server** — 輕巧的原生程式，讓 Claude Code、Codex、Cursor 等相容 MCP 的工具問一次就拿到原始碼、呼叫端和測試
 
 ### 在工作的地方 Review Git
 
@@ -179,7 +197,7 @@ Agent 說「做完了！」— Termdock 幫你查證。**Rust 原生索引管線
 
 ## 路線圖與發行版本
 
-[路線圖](https://termdock.com/roadmap)記錄長期規劃，內容可能落後於最新發行版本。已推出的功能請以[發行說明](https://github.com/termdock/termdock-issues/releases)為準；想法與建議可到[討論區](https://github.com/termdock/termdock-issues/discussions)提出。
+[公開路線圖](https://github.com/termdock/termdock-issues/issues/66)列出已完成的版本和接下來的計畫，包括 2.0。已推出的功能請以[發行說明](https://github.com/termdock/termdock-issues/releases)為準；想法與建議可到[討論區](https://github.com/termdock/termdock-issues/discussions)提出。
 
 ---
 

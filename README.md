@@ -2,11 +2,11 @@
 
 # Termdock
 
-**An AI terminal for Claude Code, Codex, Antigravity CLI (agy), and other coding agents.**
+**Your agents. One connected team.**
 
-Run agents side by side in a desktop workspace, connect computers, review Git changes, and use terminal sessions from your phone. Termdock is available for macOS and Windows.
+Connect Claude Code, Codex and your other agents across computers. Let them hand off tasks, keep terminals running, and pick up the work from your phone.
 
-[![Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1033858&theme=light)](https://www.producthunt.com/products/termdock)
+Free · macOS & Windows · Bring your own AI CLIs and accounts
 
 **Languages**: English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
@@ -18,9 +18,22 @@ Run agents side by side in a desktop workspace, connect computers, review Git ch
 
 > **About this repository:** Download releases, report issues, and join discussions here. The Termdock application is developed in a private repository.
 
+## Coming next: Termdock 2.0
+
+**2.0 is in development.** The desktop app moves from Electron to a native app written in Rust and drawn by the GPU. The goal is a lighter app that starts faster.
+
+- **Your terminals stay where they are.** They already run in a background service written in Rust. The plan is to install 2.0 over your current version, like any other update.
+- **The code editor gets simpler.** It is for reading files and small edits.
+- **The Browser Panel goes away in 2.0.** Phone and browser access to your terminals stays.
+- **1.30 is the last 1.x version with new features.** Until 2.0 is out, 1.x gets fixes only.
+
+There is no release date yet. Follow the [roadmap](https://github.com/termdock/termdock-issues/issues/66) and the [Rust migration](https://github.com/termdock/termdock-issues/issues/67).
+
+---
+
 ## Demo
 
-[View the animated demo (92 MB)](demo.gif) · [Watch the demo on YouTube](https://www.youtube.com/watch?v=rjkPY-c4eMM)
+[**Try the interactive demo**](https://termdock.com/en#product-demo) in your browser. No install needed.
 
 ---
 
@@ -30,13 +43,13 @@ Termdock combines a terminal emulator, AI agent sessions, remote workspaces, and
 
 ### Why Termdock?
 
-- **Run AI coding tools side by side:** Use Claude Code, Codex, Antigravity CLI (agy), OpenCode, and GitLab Duo in terminal sessions.
-- **Connect computers:** Pair Termdock devices to work in shared peer workspaces, or connect to an SSH server using the beta integration.
-- **Keep work running:** Local and peer terminals can continue through app restarts while their host remains running and signed in. SSH terminals end with the app.
-- **Review agent changes:** Inspect Git diffs and use the code graph to explore affected callers.
-- **Use a phone browser:** Pair on a trusted network to read terminal output and send input. The desktop Workstream panel is not available in the browser.
-- **Make the terminal yours:** Choose themes, fonts, and background images.
-- **Private by design:** No telemetry and no Termdock servers. Your code, terminal output, and settings stay on your own computers.
+- **Let agents hand off the work:** Claude Code implements, Codex reviews. Agents can open terminals, send each other tasks and follow the results.
+- **Put every machine to work:** Connect your laptop and other computers. Run agents where the project lives and coordinate their terminals from one workspace.
+- **Pick it up from your phone:** Switch terminals, type instructions and respond to your agents in a phone browser. No companion app required.
+- **Keep work running:** A background service holds local and peer terminals. They keep running when you quit or update Termdock, while the host computer stays on and signed in. SSH terminals end with the app.
+- **Check before you commit:** Review Git diffs, and use the code graph to see who calls the code an agent changed.
+- **Make the terminal yours:** Choose themes, fonts and background images.
+- **Private by design:** No telemetry and no Termdock servers. Your code, terminal output and settings stay on your own computers.
 
 ---
 
@@ -58,44 +71,49 @@ For version-specific changes, see the [latest release notes](https://github.com/
 
 ---
 
-## Coming in 1.28
+## What's new in 1.30
 
-Version 1.28 is in testing. Highlights:
+**The AST code index your agent uses just got better.** It was already there. Now one question returns the code, its callers, and its tests.
 
-- **A lighter background terminal service.** The service that keeps terminals running after you quit is rewritten in Rust. On macOS, the service itself (not counting the Termdock app) uses 66 MiB instead of 140 MiB with ten terminals full of agent output, and about 1.5 MiB with no terminals open. Memory goes back to the system when you close terminals. The macOS (Apple Silicon) install shrinks from 623 MiB to 487 MiB.
-- **GPU rendering by default, with far less memory under heavy output.** Terminals render with WebGL, including over custom background images. In our test that replays recorded agent output, the window's rendering memory peaked at 45 MB instead of 396 MB, and it no longer jumps up in steps as output keeps coming. After cleanup, 7 MB stays in use instead of 17 MB. You can still switch to DOM rendering in Settings.
-- **A native `termdock` command.** The command-line tool is now a standalone program. Termdock replaces the old one the first time you open 1.28. A `termdock` command you changed yourself is left alone.
-- **Background terminals in panes.** A terminal started from the CLI or the Terminal API keeps updating after you move it into a pane, and keeps the name you gave it.
-- **Security fixes.** Termdock no longer runs a same-named file inside your workspace when it starts a language server, and it refuses to start if its main program file was changed.
-- **Inline image previews in terminal output are removed for now.** Click an image path in the output to open it in the image viewer.
+- **One question, one full answer.** An agent asks once in plain words and gets the source code, the callers and the tests together.
+- **Code Graph uses far less memory.** The Code Graph MCP server is now a small native program: about 500 MiB → 26.5 MiB, measured on an Apple silicon Mac.
+- **A bad link no longer freezes the app.** After a click on a missing path in a very large folder, the longest wait to type went from 44.2 s to 0.1 s.
+- **Safer unsaved edits.** If you type in a file and close it right away, Termdock now always asks whether to save.
 
-**Before you update:** if terminals are still running on the old background service, the first launch asks whether to stop it. Stopping it ends those terminals, so save your work first. You can choose **Later** and keep them running.
+See the [release notes](https://github.com/termdock/termdock-issues/releases/tag/v1.30.0) for the full list and the notes on updating.
 
 ---
 
 ## Screenshots
 
+*From the interactive demo on [termdock.com](https://termdock.com). The projects are examples.*
+
 <div align="center">
 
-### Visual Git Review
-*Three-pane diff review with blame, cross-file navigation, and Twin Focus token highlighting*
+### Parallel agents
+*Claude Code, Codex and Antigravity CLI side by side in one window*
 
-![Termdock visual Git review — three-pane diff review with blame and Twin Focus token highlighting](termdock-git-review.png)
+![Termdock with four terminal panes running Claude Code, Codex and Antigravity CLI](images/parallel-agents.jpg)
 
-### Workspace Welcome Screen
-*Start a workspace or open a terminal.*
+### Agent handoff
+*Claude Code fixes a bug and asks Codex to review it. The review comes back to the same workspace.*
 
-![Termdock welcome screen with options to create a workspace or open a terminal](termdock-code-analysis.png)
+![Claude Code sends a review task to Codex in another Termdock pane](images/agent-handoff.jpg)
 
-### Multi-Terminal Workspace
-*Terminals, file previews, repositories, and AI agents in one unified grid*
+### Remote machines
+*One workspace, with terminals on a Windows PC and another Mac*
 
-![Termdock multi-terminal workspace — split panes and tabs](termdock-multi-terminal.png)
+![Termdock running terminals on two remote computers next to a local one](images/remote-machines.jpg)
 
-### Theme Customization
-*Dark mode, light mode, custom backgrounds and fonts — your terminal, your view*
+### Git review
+*Side-by-side diff with the Git graph and the list of changed files*
 
-![Termdock terminal theme customization — custom background image and translucent chrome](termdock-theme.png)
+![Termdock Git review with a side-by-side diff, Git graph and changed files](images/git-review.jpg)
+
+### Appearance
+*Your own background, blur, overlay and font*
+
+![Termdock with a custom background image behind the terminals](images/appearance.jpg)
 
 </div>
 
@@ -109,7 +127,7 @@ Run supported agents such as **Claude Code, Codex, Antigravity CLI (agy), OpenCo
 
 - **Agent Workstream:** After setting up hooks for a supported agent, review permission requests, questions, and plans in the desktop panel. See the [CLI guide](https://termdock.com/docs/cli) for setup.
 - **Terminal API** — a local HTTP API for agents and scripts: create, control, and read terminal sessions (including headless ones), stream output in real time via SSE, authenticate with service tokens and rate limiting. [API Documentation](https://termdock.com/docs/terminal-api)
-- **`termdock` CLI:** On macOS, install the command-line tool to create, attach, and follow sessions from shell scripts. Windows users can use the desktop app and local HTTP Terminal API; the one-click CLI installer is macOS-only.
+- **`termdock` CLI:** On macOS and Windows, install the command-line tool from Settings to create, attach, and follow sessions from shell scripts.
 - **Voice input** via Whisper, **AI-generated commit messages** (BYOK), and installable **Claude Code Skills** for Termdock's AST and Terminal APIs
 
 ### Own the View
@@ -123,7 +141,7 @@ The agents may write the code, but the screen you stare at eight hours a day is 
 
 ### A Terminal That Stays Fast
 
-Agents produce a firehose of output. Termdock draws the terminal with **WebGL (GPU)** instead of laying out every cell in the DOM. From 1.28, WebGL is the default, and you can switch back to DOM rendering in Settings.
+Agents produce a firehose of output. Termdock draws the terminal with **WebGL (GPU)** instead of laying out every cell in the DOM. WebGL is the default, and you can switch back to DOM rendering in Settings.
 
 - **Session persistence:** Local and peer terminals can keep running through app quits, crashes, and updates while the host remains running and signed in. SSH terminals end with the app.
 - **Split panes & tabs** — horizontal (Cmd+D) and vertical (Cmd+Shift+D) splits, drag-and-drop reordering, quick switching (Cmd+1–9), picture-in-picture mode
@@ -144,7 +162,7 @@ Every command's output range and working directory are tracked through shell int
 - **Diff impact analysis** — a git diff maps onto the code graph and walks back to affected callers, so you know what the agent's change actually touches before you accept it
 - **Framework route nodes** — routes in Express, Fastify, Koa, FastAPI, and Flask become first-class graph nodes, traceable from route to handler to middleware
 - **Tree-sitter + LSP** across **13+ languages** — JavaScript, TypeScript, Python, Rust, Go, C, C++, Java, Ruby, PHP, Swift, and more
-- **Code Graph MCP server** — expose your codebase structure to Claude Code, Codex, Cursor, and any MCP-compatible tool
+- **Code Graph MCP server** — a small native program that gives Claude Code, Codex, Cursor, and any MCP-compatible tool the source, callers, and tests in one answer
 
 ### Review Git Where You Work
 
@@ -179,7 +197,7 @@ Termdock also supports remote terminal input, output, notifications, and screens
 
 ## Roadmap and Releases
 
-The [roadmap](https://termdock.com/roadmap) describes longer-term plans and may lag behind the latest release. For shipped features, check the [release notes](https://github.com/termdock/termdock-issues/releases). Share ideas in [Discussions](https://github.com/termdock/termdock-issues/discussions).
+The [public roadmap](https://github.com/termdock/termdock-issues/issues/66) shows what is done and what comes next, including 2.0. For shipped features, check the [release notes](https://github.com/termdock/termdock-issues/releases). Share ideas in [Discussions](https://github.com/termdock/termdock-issues/discussions).
 
 ---
 

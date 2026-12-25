@@ -80,6 +80,8 @@ Termdock 把終端機、AI 工作階段、遠端工作區和 Git 審查放進同
 - **點錯連結，不會再整個卡住。** 在很大的資料夾裡點到不存在的路徑，打字最久要等的時間從 44.2 秒降到 0.1 秒。
 - **還沒存的修改更安全。** 打幾個字就馬上關檔案，現在一定會先問你要不要存。
 
+**1.30.1** 大幅減少寫入硬碟的量：agent 對話的紀錄有新內容才存檔。請看 [1.30.1 發行說明](https://github.com/termdock/termdock-issues/releases/tag/v1.30.1)。
+
 完整內容和更新前的注意事項，請看[發行說明](https://github.com/termdock/termdock-issues/releases/tag/v1.30.0)。
 
 ---

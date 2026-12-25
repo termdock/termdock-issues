@@ -80,6 +80,8 @@ For version-specific changes, see the [latest release notes](https://github.com/
 - **A bad link no longer freezes the app.** After a click on a missing path in a very large folder, the longest wait to type went from 44.2 s to 0.1 s.
 - **Safer unsaved edits.** If you type in a file and close it right away, Termdock now always asks whether to save.
 
+**1.30.1** writes far less to your disk: the record of agent conversations is saved only when something is new. See the [1.30.1 notes](https://github.com/termdock/termdock-issues/releases/tag/v1.30.1).
+
 See the [release notes](https://github.com/termdock/termdock-issues/releases/tag/v1.30.0) for the full list and the notes on updating.
 
 ---
